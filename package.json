@@ -1,0 +1,29 @@
+{
+  "name": "after-hello",
+  "version": "1.1.5",
+  "private": true,
+  "description": "After Hello: writes your networking follow-up messages.",
+  "license": "Apache-2.0",
+  "scripts": {
+    "android:play": "node scripts/android.mjs play",
+    "android:foss": "node scripts/android.mjs foss",
+    "release:play": "node scripts/android.mjs play --release",
+    "build:play": "node scripts/build.mjs play",
+    "build:foss": "node scripts/build.mjs foss",
+    "test": "node --test tests/prompt.test.js tests/proxy.test.js",
+    "fdroid:prepare": "node scripts/android.mjs foss --no-open"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/core": "^8.0.0"
+  },
+  "optionalDependencies": {
+    "@capacitor-community/admob": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

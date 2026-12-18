@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">After Hello</string>
+    <string name="title_activity_main">After Hello</string>
+    <string name="package_name">com.jnvsolutions.followup.foss</string>
+    <string name="custom_url_scheme">com.jnvsolutions.followup.foss</string>
+</resources>

@@ -1,0 +1,32 @@
+You met someone worth knowing. Now what do you say?
+
+After Hello writes your follow-up for you. Tell it where you met and what you talked about, and it drafts a message that mentions the details, sounds like you, and is ready to send before the moment passes.
+
+<b>Three formats</b>
+<ul>
+<li>LinkedIn message: a short note to someone you're already connected with</li>
+<li>Connection note: fits LinkedIn's 200-character invite limit</li>
+<li>Email: with a subject line, ready for your mail app</li>
+</ul>
+
+<b>Three tones</b>
+Eager, interested or friendly. Pick the one that fits the person and the moment.
+
+<b>Bring your own AI</b>
+This version has no ads, no account and no server of ours in the middle. Connect it to the AI you choose:
+<ul>
+<li>Anthropic (Claude) or OpenAI, with your own API key</li>
+<li>Any OpenAI-compatible server: Ollama, LM Studio, vLLM, a LiteLLM gateway, OpenRouter and more</li>
+</ul>
+Settings can be exported to a file and imported on another phone (your API key is never included in the export).
+
+<b>Private by design</b>
+<ul>
+<li>Your profile and settings stay on your phone</li>
+<li>Messages go only to the AI server you configure</li>
+<li>No analytics, no tracking</li>
+</ul>
+
+Messages are drafted by AI. Always read them before you send.
+
+Made by JnV Solutions in Houston, Texas. Source code under the Apache License 2.0.

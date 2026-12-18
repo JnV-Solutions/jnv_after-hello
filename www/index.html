@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https: http:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f7f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+  <title>After Hello</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="appbar">
+    <div class="brand">
+      <img class="logo" src="img/logo.svg" alt="" width="30" height="30">
+      <span class="brand-name">After Hello</span>
+    </div>
+    <div class="appbar-actions">
+      <span id="quota" class="quota" hidden></span>
+      <button id="open-settings" class="icon-btn" type="button" aria-label="AI provider settings" hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.4 7.4 0 0 0-1.7-1l-.4-2.6h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.4 1 2-3.4-2-1.6ZM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <form id="compose" class="compose" novalidate>
+      <details id="profile-card" class="card profile-card">
+        <summary>
+          <span class="card-title">About you</span>
+          <span id="profile-summary" class="summary-hint"></span>
+        </summary>
+        <div class="card-body">
+          <div class="field">
+            <label for="sender-name">Your name</label>
+            <input id="sender-name" type="text" autocomplete="name" maxlength="80">
+          </div>
+          <fieldset class="field">
+            <legend>Your background <span class="hint">3 to 5 points, saved on this device</span></legend>
+            <ol id="sender-points" class="points" data-label="Background point"></ol>
+            <button type="button" class="add-btn" data-add="sender-points">+ Add a point</button>
+          </fieldset>
+        </div>
+      </details>
+
+      <section class="card" aria-labelledby="contact-title">
+        <div class="card-head">
+          <h2 id="contact-title" class="card-title">This contact</h2>
+          <button id="new-contact" type="button" class="text-btn">New contact</button>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="first-name">First name</label>
+            <input id="first-name" type="text" maxlength="80" autocomplete="off" autocapitalize="words" required>
+          </div>
+          <div class="field">
+            <label for="last-name">Last name <span class="hint">optional</span></label>
+            <input id="last-name" type="text" maxlength="80" autocomplete="off" autocapitalize="words">
+          </div>
+        </div>
+        <div class="field">
+          <label for="event">Where you met</label>
+          <input id="event" type="text" maxlength="150" placeholder="e.g. Downtown tech meetup, Dec 4" required>
+        </div>
+        <fieldset class="field">
+          <legend>What you talked about <span class="hint">1 to 5 points</span></legend>
+          <ol id="topics" class="points" data-label="Topic"></ol>
+          <button type="button" class="add-btn" data-add="topics">+ Add a point</button>
+        </fieldset>
+      </section>
+
+      <section class="card" aria-labelledby="style-title">
+        <h2 id="style-title" class="card-title">Message</h2>
+        <fieldset class="field">
+          <legend>Format</legend>
+          <div class="choices choices-3">
+            <label class="choice"><input type="radio" name="format" value="linkedin"><span class="choice-body"><span class="choice-name">LinkedIn message</span><span class="choice-desc">Under 120 words</span></span></label>
+            <label class="choice"><input type="radio" name="format" value="connect"><span class="choice-body"><span class="choice-name">Connection note</span><span class="choice-desc" id="connect-desc">200 characters max</span></span></label>
+            <label class="choice"><input type="radio" name="format" value="email"><span class="choice-body"><span class="choice-name">Email</span><span class="choice-desc">With subject line</span></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="field">
+          <legend>Tone</legend>
+          <div class="choices choices-3">
+            <label class="choice"><input type="radio" name="tone" value="eager"><span class="choice-body"><span class="choice-name">Eager</span><span class="choice-desc">Energetic</span></span></label>
+            <label class="choice"><input type="radio" name="tone" value="interested"><span class="choice-body"><span class="choice-name">Interested</span><span class="choice-desc">Curious</span></span></label>
+            <label class="choice"><input type="radio" name="tone" value="friendly"><span class="choice-body"><span class="choice-name">Friendly</span><span class="choice-desc">Warm</span></span></label>
+          </div>
+        </fieldset>
+      </section>
+
+      <p id="form-error" class="form-error" role="alert" hidden></p>
+      <div id="reward-box" class="reward-box" hidden>
+        <p id="reward-text" class="reward-text"></p>
+        <button id="watch-ad" type="button" class="secondary-btn">Watch an ad for 25 more</button>
+      </div>
+      <button id="generate" class="primary-btn" type="submit">
+        <span class="spinner" aria-hidden="true"></span>
+        <span class="btn-label">Write message</span>
+      </button>
+    </form>
+
+    <section id="result" class="card result" aria-labelledby="result-title" hidden>
+      <div class="card-head">
+        <h2 id="result-title" class="card-title" tabindex="-1">Your message</h2>
+        <span id="result-meta" class="hint"></span>
+      </div>
+      <div id="subject-field" class="field" hidden>
+        <label for="result-subject">Subject</label>
+        <input id="result-subject" type="text">
+      </div>
+      <div class="field">
+        <label for="result-text">Message <span class="hint">edit before sending</span></label>
+        <textarea id="result-text" rows="9" spellcheck="true"></textarea>
+      </div>
+      <div id="char-meter" class="meter" hidden>
+        <div class="meter-track"><div id="meter-fill" class="meter-fill"></div></div>
+        <span id="meter-label" class="meter-label"></span>
+      </div>
+      <p id="truncated-note" class="note warn" hidden>This note was shortened to fit LinkedIn's limit. Give it a quick read before sending.</p>
+      <div class="actions">
+        <button id="copy" type="button" class="secondary-btn">Copy</button>
+        <button id="share" type="button" class="secondary-btn" hidden>Share</button>
+        <a id="mailto" class="secondary-btn" hidden>Open in email</a>
+        <button id="regenerate" type="button" class="secondary-btn">Try again</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span id="version"></span>
+    <a id="privacy-link" href="#" target="_blank" rel="noopener noreferrer">Privacy</a>
+  </footer>
+
+  <div id="ad-slot" class="ad-slot" aria-label="Advertisement" hidden><span>Ad</span></div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <span id="toast-text"></span>
+    <button id="toast-action" type="button" class="text-btn" hidden></button>
+  </div>
+
+  <dialog id="settings" class="settings" aria-labelledby="settings-title">
+    <div class="dialog-head">
+      <h2 id="settings-title" class="card-title">AI provider</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close settings">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7l-1.4-1.4L9.2 12 2.9 5.7l1.4-1.4 6.3 6.3 6.3-6.3z"/></svg>
+      </button>
+    </div>
+    <div class="field">
+      <label for="s-type">Provider</label>
+      <select id="s-type"></select>
+    </div>
+    <div class="field">
+      <label for="s-base">Server URL</label>
+      <input id="s-base" type="url" inputmode="url" spellcheck="false" autocapitalize="off" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="s-model">Model</label>
+      <input id="s-model" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Model ID from your provider">
+    </div>
+    <div class="field">
+      <label for="s-key">API key <span id="s-key-hint" class="hint">stored only on this device</span></label>
+      <input id="s-key" type="password" spellcheck="false" autocapitalize="off" autocomplete="off">
+    </div>
+    <p id="s-status" class="note" role="status"></p>
+    <div class="actions">
+      <button id="s-test" type="button" class="secondary-btn">Test connection</button>
+      <button id="s-save" type="button" class="primary-btn compact">Save</button>
+    </div>
+    <details class="settings-file">
+      <summary>Settings file</summary>
+      <p class="hint">Import a JSON file to set everything at once. Exported files never include your API key.</p>
+      <div class="actions">
+        <button id="s-import" type="button" class="secondary-btn">Import file</button>
+        <button id="s-export" type="button" class="secondary-btn">Export file</button>
+      </div>
+      <input id="s-file" type="file" accept="application/json,.json" hidden>
+    </details>
+  </dialog>
+
+  <script src="js/config.js"></script>
+  <script src="js/prompt.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/providers.js"></script>
+  <script src="js/ads.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

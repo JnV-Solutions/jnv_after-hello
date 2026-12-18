@@ -1,0 +1,20 @@
+# /etc/caddy/Caddyfile
+# TLS uses a Cloudflare Origin Certificate (Cloudflare SSL mode: Full (strict)),
+# so Caddy never needs to request certificates itself.
+{
+	auto_https disable_certs
+}
+
+api.jnvsolutions.com {
+	tls /etc/ssl/cloudflare/api.pem /etc/ssl/cloudflare/api.key
+
+	@app path /networking/v1/* /healthz
+	handle @app {
+		reverse_proxy 127.0.0.1:8787
+	}
+	handle {
+		respond 404
+	}
+
+	header -Server
+}

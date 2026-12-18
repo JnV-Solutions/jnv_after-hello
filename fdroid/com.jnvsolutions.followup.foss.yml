@@ -1,0 +1,44 @@
+# DRAFT of the build recipe for F-Droid's fdroiddata repository
+# (metadata/com.jnvsolutions.followup.foss.yml). Not used by the app's own build.
+# Before submitting: replace GITHUB_USER, and fill in the Node.js version and its
+# sha256 from https://nodejs.org/dist/ (the build server's Debian Node is too old
+# for Capacitor 8).
+Categories:
+  - Writing
+License: Apache-2.0
+AuthorName: JnV Solutions, LLC
+AuthorEmail: apps@jnvsolutions.com
+WebSite: https://jnvsolutions.com/apps/after-hello/
+SourceCode: https://github.com/GITHUB_USER/after-hello
+IssueTracker: https://github.com/GITHUB_USER/after-hello/issues
+
+AutoName: After Hello
+
+RepoType: git
+Repo: https://github.com/GITHUB_USER/after-hello.git
+
+Builds:
+  - versionName: 1.1.5
+    versionCode: 10105
+    commit: v1.1.5
+    subdir: android-foss/app
+    sudo:
+      - apt-get update
+      - apt-get install -y xz-utils
+      - curl -fsSLo /tmp/node.tar.xz https://nodejs.org/dist/vNODE_VERSION/node-vNODE_VERSION-linux-x64.tar.xz
+      - echo "NODE_SHA256  /tmp/node.tar.xz" | sha256sum -c -
+      - tar -xJf /tmp/node.tar.xz -C /usr/local --strip-components=1
+    rm:
+      - flavors/play
+      - www/js/ads.js
+    prebuild:
+      - cd ../..
+      - npm ci --omit=optional
+      - node scripts/android.mjs foss --no-open
+    gradle:
+      - yes
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 1.1.5
+CurrentVersionCode: 10105

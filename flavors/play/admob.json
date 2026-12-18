@@ -1,0 +1,11 @@
+{
+  "appId": "ca-app-pub-1617292435201877~3529429196",
+  "live": {
+    "bannerAdUnit": "ca-app-pub-1617292435201877/3848993396",
+    "rewardedAdUnit": "ca-app-pub-1617292435201877/3657421700"
+  },
+  "test": {
+    "bannerAdUnit": "ca-app-pub-3940256099942544/9214589741",
+    "rewardedAdUnit": "ca-app-pub-3940256099942544/5224354917"
+  }
+}
