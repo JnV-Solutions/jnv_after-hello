@@ -80,6 +80,13 @@ let g = fs.readFileSync(gradle, 'utf8');
 g = g.replace(/versionCode\s+\d+/, `versionCode ${versionCode}`).replace(/versionName\s+"[^"]*"/, `versionName "${version}"`);
 fs.writeFileSync(gradle, g);
 console.log(`Android version set to ${version} (${versionCode})`);
+// F-Droid / IzzyOnDroid: leave out Google's encrypted "dependency info" block,
+// which their scanners can't read. Only the open-source APK needs this.
+if (flavor === 'foss' && !g.includes('dependenciesInfo')) {
+  g = g.replace(/android\s*\{/, (m) => `${m}\n    dependenciesInfo {\n        includeInApk = false\n        includeInBundle = false\n    }`);
+  fs.writeFileSync(gradle, g);
+  console.log('Dependency info block disabled (F-Droid)');
+}
 
 run('npx', ['cap', 'sync', 'android']);
 if (!noOpen) run('npx', ['cap', 'open', 'android']);
