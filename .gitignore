@@ -14,3 +14,4 @@ android-foss/app/src/main/assets/capacitor.config.json
 *.keystore
 *.jks
 proxy/*.db*
+android-foss/app/release/
