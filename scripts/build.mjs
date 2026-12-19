@@ -36,8 +36,9 @@ if (flavor === 'foss') {
   fs.rmSync(path.join(out, 'js', 'ads.js'), { force: true });
   const indexPath = path.join(out, 'index.html');
   const html = fs.readFileSync(indexPath, 'utf8');
-  const tag = '  <script src="js/ads.js"></script>\n';
-  if (!html.includes(tag)) throw new Error('ads.js script tag not found in index.html');
+  // Tolerates Windows (CRLF) checkouts as well as LF.
+  const tag = /^[ \t]*<script src="js\/ads\.js"><\/script>\r?\n/m;
+  if (!tag.test(html)) throw new Error('ads.js script tag not found in index.html');
   fs.writeFileSync(indexPath, html.replace(tag, ''));
 }
 
