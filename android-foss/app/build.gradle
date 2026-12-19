@@ -1,6 +1,10 @@
 apply plugin: 'com.android.application'
 
 android {
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
     namespace = "com.jnvsolutions.followup.foss"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
