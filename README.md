@@ -2,14 +2,21 @@
 
 Writes networking follow-ups (LinkedIn message, LinkedIn connection note, or email) from a few notes about who you met and what you discussed.
 
-One codebase, two builds:
+Made by [JnV Solutions](https://jnvsolutions.com/apps/after-hello/).
 
-| | **Play** | **FOSS (F-Droid)** |
+## Install
+
+- **Open-source edition (this repo):** download the APK from [Releases](https://github.com/JnV-Solutions/jnv_after-hello/releases/latest), or add this repository to [Obtainium](https://obtainium.imranr.dev/) to get updates automatically.
+- **Google Play edition:** coming soon.
+
+## Two editions, one codebase
+
+| | **Google Play** | **Open source** |
 |---|---|---|
-| AI | Claude Haiku 5.5 via the JnV proxy | Anthropic, OpenAI, or any OpenAI-compatible server (Ollama, LM Studio, OpenRouter, ...) |
-| API key | Lives only on the proxy | User's own, stored on the device |
-| Limit | 25 free messages a month, plus 25 per rewarded ad (enforced by the proxy) | None |
-| Ads | Banner, plus optional rewarded ads (AdMob, native) | None, and no ad code in the build |
+| AI | Claude Haiku 5.5 via the JnV proxy | Your choice: Anthropic, OpenAI, or any OpenAI-compatible server (Ollama, vLLM, LM Studio, LiteLLM, OpenRouter, ...) |
+| API key | Lives only on the proxy | Your own, stored on your device |
+| Limit | 25 free messages a month, plus 25 per rewarded ad | None |
+| Ads | Banner, plus optional rewarded ads (AdMob) | None, and no ad code in the build |
 | Setup | None | Gear icon, or import a settings file |
 
 ## Run it
@@ -100,6 +107,8 @@ copies `assets/android/res` into the native project on every run. The Play
 Store listing icon is `assets/store/play-icon-512.png`.
 
 ## F-Droid
+
+Not listed yet: F-Droid asks for six months of public history, so the plan is to resubmit in mid-2027. The build is ready (a recipe draft that passed F-Droid's CI is in `fdroid/`).
 
 The F-Droid build contains no Google or ad code:
 
