@@ -6,7 +6,7 @@ Made by [JnV Solutions](https://jnvsolutions.com/apps/after-hello/).
 
 ## Install
 
-- **Open-source edition (this repo):** download the APK from [Releases](https://github.com/JnV-Solutions/jnv_after-hello/releases/latest), or add this repository to [Obtainium](https://obtainium.imranr.dev/) to get updates automatically.
+- **Open-source edition (this repo):** download the APK from [Releases](https://github.com/JnV-Solutions/jnv_after-hello/releases/latest), or [add it to Obtainium](http://apps.obtainium.imranr.dev/redirect.html?r=obtainium://add/https://github.com/JnV-Solutions/jnv_after-hello) to get updates automatically (needs the [Obtainium](https://obtainium.imranr.dev/) app).
 - **Google Play edition:** coming soon.
 
 ## Two editions, one codebase
